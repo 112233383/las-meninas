@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<meta name="description" content="跟随一个男孩走进委拉斯开兹的画室。三分钟，五幕原创配乐，三十五种画风。">
+<meta property="og:title" content="宫娥 · 凝视的三十五次重构">
+<meta property="og:image" content="poster.jpg">
+<meta property="og:description" content="一场穿越艺术史的画中漫步。点击观看三分钟短片。">
+<title>宫娥 · 凝视的三十五次重构</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}
+:root{--ink:#141412;--paper:#f2eee5;--warm:#d6b77f;--fog:#b5afa5;--edge:rgba(231,212,184,.17);--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
+body{margin:0;font:15px/1.5 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--paper);background:var(--ink);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#090908;position:relative}
+#screen{flex:auto;position:relative;min-height:0}
+video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;cursor:pointer;display:block}
+#error{position:absolute;inset:0;margin:auto;width:min(80%,560px);height:fit-content;background:#191816;padding:28px;border:1px solid var(--edge);line-height:2}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:44px;gap:10px;padding:0 9px;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--warm);outline-offset:-3px}
+button:hover,a:hover{color:var(--warm)}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.transport{background:var(--ink);padding:0 clamp(14px,3vw,58px) max(9px,env(safe-area-inset-bottom));position:relative;z-index:2}
+.row{display:flex;align-items:center;gap:clamp(0px,.45vw,10px)}
+#rail{position:relative;display:flex;align-items:center;height:26px}
+input[type=range]{--pos:0%;appearance:none;-webkit-appearance:none;position:relative;display:block;height:100%;width:100%;background:none;margin:0;accent-color:var(--warm);border:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--warm) var(--pos),#494942 var(--pos))}
+input[type=range]::-moz-range-track{height:3px;background:linear-gradient(to right,var(--warm) var(--pos),#494942 var(--pos))}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:12px;height:12px;border-radius:10px;background:var(--paper);margin-top:-4.5px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:10px;background:var(--paper)}
+#ticks{position:absolute;inset:0 6px;pointer-events:none;z-index:1}
+#ticks i{position:absolute;top:9px;width:1px;height:8px;background:#c7bead}
+#clock,.slash,#number,small,.time{font:13px/1.4 ui-monospace,"SFMono-Regular",monospace;letter-spacing:.035em;color:var(--fog);white-space:nowrap}
+#clock{margin:0 12px}#now{color:var(--paper)}.slash{margin:0 .66em;color:#77736c}
+#toggle{color:var(--warm);margin-left:-8px}#toggle svg{width:26px;height:26px}
+#caption{margin:0 auto 0 4px;min-width:0;font:16px var(--serif);letter-spacing:.08em;overflow:hidden;justify-content:flex-start}
+#captionText{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#number{color:var(--warm);font-size:12px;letter-spacing:.09em;border-left:1px solid #54524b;padding-left:22px}
+#browse{font-size:14px;letter-spacing:.08em}#browse svg{width:19px}
+#volume{width:clamp(45px,6vw,100px);height:30px}#full{margin-right:-6px}
+main:fullscreen #screen,main.wide #screen{height:100%}
+main:fullscreen .transport,main.wide .transport{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#111e 42%);padding-top:18px;transition:opacity .26s ease}
+main.quiet:fullscreen .transport,main.wide.quiet .transport{opacity:0;pointer-events:none}
+main.quiet:fullscreen video,main.wide.quiet video{cursor:none}
+dialog{width:min(895px,94vw);max-height:90vh;max-height:90dvh;overflow:auto;background:#191917;color:inherit;border:1px solid #48453e;padding:0 32px;overscroll-behavior:contain;scrollbar-color:#655e50 transparent}
+dialog::backdrop{background:#050505d9}
+.head{display:flex;align-items:center;justify-content:space-between;padding:26px 0 17px}
+h1{font:500 clamp(22px,3vw,31px)/1.45 var(--serif);letter-spacing:.05em;margin:6px 0}
+small{color:var(--warm);font-size:11px;letter-spacing:.19em}
+#back{align-self:flex-start}
+nav{display:flex;justify-content:space-between;background:#191917;position:sticky;top:0;z-index:4;gap:6px;border-bottom:1px solid var(--edge)}
+nav button{padding:0;font-size:14px;color:var(--fog);border-bottom:2px solid transparent}
+nav [aria-pressed=true]{color:var(--warm);border-color:var(--warm)}
+.scene{display:grid;grid-template-columns:52px 154px minmax(0,1fr) 25px;width:100%;gap:20px;align-items:center;text-align:left;padding:15px 0;border-bottom:1px solid var(--edge)}
+.scene img{width:154px;aspect-ratio:16/9;object-fit:cover;display:block}
+.stamp{display:grid;gap:4px;justify-items:start}
+.stamp .id,.stamp .end,.scene em{font:11px/1.4 ui-monospace,monospace;color:var(--fog)}
+.stamp .id{letter-spacing:.14em;padding:0 0 4px}
+.stamp .end{opacity:.8}
+.stamp .end::before{content:"– ";color:#89704b}
+.scene em{font:12px/1.5 system-ui;display:inline-block;padding-left:12px;color:var(--warm)}
+.scene .method{color:#a29d95;font-size:12px;margin-top:2px}
+.time{font-size:12px;color:var(--warm)}
+.scene b{font:500 19px/1.5 var(--serif)}
+.scene p,footer{margin:5px 0 0;font-size:13px;line-height:1.8;color:var(--fog)}
+.scene[aria-current] b{color:var(--warm)} .scene svg{width:16px}
+footer{padding:14px 0 26px;font-size:12px}a{color:#ddc493;text-decoration:none}
+#listening{color:var(--warm);font-size:13px;gap:8px;white-space:nowrap;margin-right:8px}
+#listening svg{width:16px;height:16px}
+#listening:hover{color:var(--paper)}
+#listeningNotes{padding:16px 0 18px;border-bottom:1px solid var(--edge)}
+.lead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.lead small{letter-spacing:.05em}
+h2{font:500 21px/1.5 var(--serif);letter-spacing:.05em;margin:0}
+#playAct{margin-left:auto;font-size:12px;letter-spacing:.04em;gap:5px;padding:2px 0;min-height:34px;color:var(--warm)}
+#playAct svg{width:14px;height:14px}
+#inspiration{color:#d7cfc1;line-height:1.85;font-size:14px;margin:7px 0 0}
+.scene .visit{margin-top:4px;color:#e3cdb0;font-size:13px;display:flex;align-items:baseline}
+.scene .visit::before{content:"";width:6px;height:6px;background:#df674f;transform:rotate(45deg);flex:none;margin-right:8px;position:relative;top:-2px}
+@media(max-width:970px){#listening{display:none}}
+@media(max-width:760px){#volume,#number,#browse span,#clock span:not(#now){display:none}.transport{padding-inline:12px}.row{gap:0}#caption{font-size:14px}#clock{margin:0 6px}.row button{min-width:35px;padding:0 6px}dialog{padding:0 15px}.scene{grid-template-columns:49px 96px 1fr;gap:10px}.scene img{width:96px}.scene b{font-size:16px}.scene svg{display:none}.scene p{font-size:12px}.head{padding:15px 0 0}nav button{font-size:12px;min-width:37px}}
+@media(max-width:550px){.scene{grid-template-columns:1fr auto;align-items:center;gap:9px}.scene img{width:132px;order:2}.stamp{grid-template-columns:1fr 1fr;gap:3px}.stamp .id{grid-column:span 2;font-size:13px}.scene>span:last-of-type{grid-column:span 2;order:3}.scene .visit{font-size:12px}.scene em{padding-left:7px}.lead{gap:5px}.lead small{flex:0 0 100%}h2{font-size:18px}#inspiration{font-size:13px}}
+@media(max-width:500px){main:not(.wide):not(:fullscreen){justify-content:center}main:not(.wide):not(:fullscreen) #screen{flex:0 0 auto;aspect-ratio:16/9;max-height:calc(100dvh - 78px)}#prev{display:none}#caption{margin-left:0;font-size:13px}#clock{font-size:11px}.row svg{width:18px}.scene b{font-size:14px}}
+@media(max-height:510px) and (orientation:landscape){.transport{position:absolute;bottom:0;width:100%;background:linear-gradient(transparent,#111c 43%);padding-bottom:2px}main.quiet .transport{opacity:0;pointer-events:none}}
+@media(max-width:550px){h1{text-wrap:balance;font-size:clamp(17px,4.8vw,21px)}.stamp .end{white-space:nowrap}.stamp{max-width:104px}.stamp .end::before{content:"–"}.head small{font-size:10px;letter-spacing:.12em}.scene .id{padding-bottom:0}}
+
+#loop[aria-pressed=true]{color:var(--warm);position:relative}
+#loop[aria-pressed=true]::after{content:'';position:absolute;width:4px;height:4px;background:currentColor;border-radius:50%;bottom:2px}
+#loop svg{width:20px}
+#credits{margin:10px 0 14px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:8px 0}
+#credits summary{cursor:pointer;color:var(--warm);font-size:13px}
+#credits ul{padding-left:1.6em}#credits li{margin:9px 0}#credits a:hover,footer a:hover{text-decoration:underline}
+@media(max-width:355px){#clock{display:none}}
+.castLinks{display:flex;align-items:center;gap:0 1.6em;flex-wrap:wrap;margin-top:6px;font-size:13px;line-height:1.75}.castLinks a{display:inline-block;padding:3px 0}.castLinks a:hover{text-decoration:underline}
+
+.head{padding-bottom:0}
+.premise{margin:3px 0 16px;max-width:58em;font-size:14px;line-height:1.8;color:#d7cfc1;text-wrap:pretty}
+.scene .action{color:#e4e0d7;margin-top:7px}
+.scene .visit{margin-top:1px}
+.scene .action,.scene .visit,#credits{overflow-wrap:anywhere}
+#credits p{margin:.7em 0}
+#credits [lang=en]{font:italic 1.09em var(--serif);margin:0 .5em 0 .3em}
+@media(max-width:550px){.premise{font-size:13px;margin-bottom:10px}.castLinks{gap:0 1em;font-size:12px}.castLinks a{padding-block:5px}.scene{padding:14px 0}#playAct{margin-left:auto}}
+
+.intro,#chapters{display:none}
+#begin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff8e5;background:#100f0cb8;border:1px solid #f8e4bbba;border-radius:50%;width:clamp(54px,6vw,78px);height:clamp(54px,6vw,78px);backdrop-filter:blur(2px)}
+#begin svg{width:52%;height:52%;margin-left:6%}
+#begin:hover{background:#18140de0;color:#f7d898}
+@media(max-width:640px) and (orientation:portrait){
+ main:not(:fullscreen):not(.wide){justify-content:center;background:linear-gradient(#211e19,#0f0e0c 50%,#171511)}
+ main:not(:fullscreen):not(.wide) #screen{flex:0 0 auto;aspect-ratio:16/9}
+ main:not(:fullscreen):not(.wide) .intro{display:block;padding:0 1.25rem 1.5rem;text-align:center}
+ .intro span{font:11px Georgia,serif;letter-spacing:.13em;color:var(--warm)}
+ .intro p{font:clamp(18px,5vw,24px)/1.5 var(--serif);letter-spacing:.05em;margin:.45rem 0 0}
+ .intro p span{font:inherit;color:var(--warm)}
+ main:not(:fullscreen):not(.wide) #chapters{display:flex;align-self:center;gap:.65em;font-size:14px;margin-top:1.5rem;color:#deca9f}
+ #chapters svg{width:18px;height:18px}
+}
+
+#license{margin-top:1em}#license summary{cursor:pointer}#license div{white-space:pre-line}
+#quality{font-size:12px;padding:0 5px;color:var(--warm)}
+#quality span{border:1px solid #d6b77f91;letter-spacing:.07em;white-space:nowrap;padding:2px 6px;border-radius:4px;line-height:1.45}
+#quality:hover span{background:#d6b77f21}
+#notice{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);bottom:10%;background:#15130fee;color:#fff7e8;font-size:13px;padding:7px 13px;border-radius:4px;white-space:nowrap}
+@media(max-width:460px){.row #quality{padding:0 3px;min-width:38px}.row #quality span{padding:1px 4px;font-size:11px}.row button{min-width:31px;padding-inline:4px}}
+@media(max-width:370px){#after{display:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l12-3v11M9 9l12-3"/><ellipse cx="5.8" cy="18" rx="3.2" ry="2.4" fill="currentColor"/><ellipse cx="17.8" cy="15" rx="3.2" ry="2.4" fill="currentColor"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 3.8L20 12 6 20.2Z" fill="currentColor" stroke-width="1.2"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 5V19M17 5V19" stroke-width="4"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M16 2l4 4-4 4M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4m-4 4h13a4 4 0 0 0 4-4v-2"/></symbol>
+<symbol id="last" viewBox="0 0 24 24"><path d="M19 5l-10 7 10 7ZM5 5v14"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7ZM19 5v14"/></symbol>
+<symbol id="spread" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4M3 15h5v5m8 0v-5h5"/></symbol>
+<symbol id="on" viewBox="0 0 24 24"><path d="M4 9H1.8v6H5l6 5V4L5 9Z M15 9q3 3 0 6m3-10q7 7 0 14"/></symbol>
+<symbol id="off" viewBox="0 0 24 24"><path d="M4 9H1.8v6H5l6 5V4L5 9Z M16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="index" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<main id="theater" aria-label="宫娥，凝视的三十五次重构">
+  <header class="intro"><span>LAS MENINAS　 /　 1656 — 2026</span><p>宫娥<span> · </span>凝视的三十五次重构</p></header>
+  <section id="screen">
+    <video id="film" playsinline webkit-playsinline x5-playsinline="true" preload="metadata" controls poster="poster.jpg" src="meninas.mp4" aria-label="宫娥，凝视的三十五次重构。一个小男孩走进原画，每五秒随画风换装一次。三分钟动画。"></video>
+    <button id="begin" aria-label="播放《宫娥》" hidden><svg aria-hidden="true"><use href="#start"/></svg></button>
+    <div id="notice" role="status" hidden></div>
+    <div id="error" role="alert" hidden>影片加载失败。<a href="./">重新打开高清版</a>　<a href="https://s-ab5bzkka.html2.link/">前往备用放映页</a></div>
+  </section>
+  <div class="transport" id="controls" hidden>
+    <div id="rail"><div id="ticks"></div><input aria-label="播放进度" id="seek" type="range" min="0" max="180" value="0" step="0.0333333333"></div>
+    <div class="row">
+      <button id="toggle" title="播放 · 空格" aria-label="播放"><svg><use href="#start"/></svg></button>
+      <button id="prev" title="上一段 · ←" aria-label="上一段"><svg><use href="#last"/></svg></button>
+      <button id="after" title="下一段 · →" aria-label="下一段"><svg><use href="#next"/></svg></button>
+      <div id="clock"><span id="now">00:00</span><span class="slash">/</span><span>03:00</span></div>
+      <button id="caption" title="查看当前分镜"><span id="number">00</span><span id="captionText">委拉斯开兹《宫娥》</span></button>
+      <button id="listening" title="查看本幕配乐与分镜"><svg aria-hidden="true"><use href="#note"/></svg><span id="composer"></span></button>
+      <button id="quality" title="切换至流畅版" aria-label="当前为高清，切换至流畅版"><span>高清</span></button>
+      <button id="browse" aria-label="分镜表" title="分镜表"><svg><use href="#index"/></svg><span>分镜</span></button>
+      <button id="mute" title="静音 · M" aria-label="静音"><svg><use href="#on"/></svg></button>
+      <input id="volume" aria-label="音量" type="range" min="0" max="1" step=".02" value=".8">
+      <button id="loop" aria-pressed="false" aria-label="循环放映" title="开启循环放映 · L"><svg><use href="#repeat"/></svg></button>
+      <button id="full" aria-label="全屏" title="全屏 · F"><svg><use href="#spread"/></svg></button>
+    </div>
+  </div>
+  <button id="chapters" aria-label="浏览全部分镜"><svg aria-hidden="true"><use href="#index"/></svg>浏览 36 段分镜与配乐</button>
+  <dialog id="sheets" aria-labelledby="sheetTitle">
+    <div class="head">
+      <div><small>LAS MENINAS　 /　1656 — 2026</small><h1 id="sheetTitle">宫娥 · 凝视的三十五次重构</h1></div>
+      <button id="back" title="返回影片" aria-label="关闭分镜表"><svg><use href="#close"/></svg></button>
+    </div>
+    <p class="premise">小男孩背着书包，走进委拉斯开兹的画室。他踮起脚看金箔，踩着色点连跳两下，走到猎犬身旁又慢了下来。每五秒换一种画风，也换一身衣裳。</p>
+    <nav aria-label="幕次" id="acts"></nav>
+    <section id="listeningNotes" aria-live="polite">
+      <div class="lead"><small id="cueTime"></small><h2 id="movement"></h2><button id="playAct"><svg aria-hidden="true"><use href="#start"/></svg>从这里播放</button></div>
+      <p id="inspiration"></p>
+
+    </section>
+    <div id="list"></div>
+    <footer>序幕是 1656 年的《宫娥》。其后的年份标示各画风的代表年代。
+      <details id="credits">
+        <summary>原创配乐《小小的视线》 · 配器、采样与授权</summary>
+        <p>《小小的视线》<span lang="en">At His Height</span> 为本片创作。全曲 72 小节，每两小节走过一幅画。五幕沿用开头的四音动机，以乐器单音与程序合成的音色逐音编配。</p>
+        <p>第二幕的拨弦键琴音色由钢琴和竖琴的单音叠合而成。皮鼓、木质打击、电钢琴、合成低音、铃音和铺底的和声由程序生成。</p>
+        <ul>
+          <li>钢琴 · Alexander Holm 录制的 Yamaha C5 单音，来自 Tone.js 分发的 <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a>。</li>
+          <li>竖琴、单簧管、长笛、大提琴与小提琴 · N. Brosowsky 的 <a href="https://github.com/nbrosowsky/tonejs-instruments" target="_blank" rel="noopener">tonejs-instruments</a>，含 VSO2 与 flcellogrl 的 <a href="https://freesound.org/people/flcellogrl/sounds/12408/" target="_blank" rel="noopener">Real Cello Notes</a>。<a href="https://github.com/nbrosowsky/tonejs-instruments/blob/master/sample-source-info.txt" target="_blank" rel="noopener">查看采样来源</a></li>
+          <li>大提琴拨弦 · <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VS Chamber Orchestra 2 Community Edition</a>，Cello Section，pizzT E3。Sam Gossner 与 Simon Dalzell 录制，Elan Hickler / Soundemote 剪辑，以 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> 发布。</li>
+        </ul>
+        <p>前两项采样按 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 使用。为配合本片的音域和空间感，制作时对单音做了移调、剪裁、动态和混响处理。</p>
+      </details>
+      <a href="https://zenodo.org/records/23023415" target="_blank" rel="noopener">原画图像 · Museo Nacional del Prado</a>　<a href="https://github.com/alchaincyf/huashu-art-motion" target="_blank" rel="noopener">huashu-art-motion</a><details id="license"><summary>MIT 许可</summary><div lang="en">MIT License
+
+Copyright (c) 2026 alchaincyf (花叔 · 花生)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</div></details></footer>
+  </dialog>
+</main>
+<script>window.shots = [
+  {
+    "id": 0,
+    "act": 0,
+    "name": "原作（委拉斯开兹，1656）",
+    "start": 0,
+    "end": 5,
+    "space": "建立全片三维纵深与画外凝视基准；后墙镜面泛起微弱反光。",
+    "method": "完整原作构图；人物、画布、猎犬、镜子与后门坐标锁定为全片锚点。",
+    "year": 1656,
+    "label": "委拉斯开兹《宫娥》",
+    "action": "画家偏头观察，抬起手肘，笔尖跟着腕部转向画布。",
+    "journey": "小男孩背着书包走进画室，先后提了提两根肩带，抬头看画，又转脸一笑。"
+  },
+  {
+    "id": 1,
+    "act": 1,
+    "name": "史前洞穴壁画",
+    "start": 5,
+    "end": 10,
+    "space": "画室建筑深度瞬间消失，人物退化为岩壁上的原始轮廓。",
+    "method": "粗粝岩石肌理、赭红与炭黑粗线重绘人物与犬；保留基本站位识别。",
+    "year": -40000,
+    "label": "史前洞穴壁画",
+    "action": "右前方的人把手移向胸口，手臂的轮廓弯了起来。",
+    "journey": "他穿毛边短衣快跑几步，压低身子，沿赭红岩壁向上摊开手掌。"
+  },
+  {
+    "id": 2,
+    "act": 1,
+    "name": "古埃及壁画",
+    "start": 10,
+    "end": 15,
+    "space": "空间完全压平为正面律序列，人物按秩序横向展开。",
+    "method": "平面矿物色域、清晰勾线与程式化侧身/正眼造型；锚点不移位。",
+    "year": -1350,
+    "label": "古埃及壁画",
+    "action": "侍女向前倾身，手肘弯曲，把托盘送向公主。",
+    "journey": "他戴着蓝金垂饰，侧脸向前，抬膝迈步，两臂一前一后折出壁画的姿态。"
+  },
+  {
+    "id": 3,
+    "act": 1,
+    "name": "古希腊黑绘陶画",
+    "start": 15,
+    "end": 20,
+    "space": "画室压缩为器物表面的装饰叙事带。",
+    "method": "红陶底色、黑色剪影与精细阴刻线；沿画架竖边切入下一材质。",
+    "year": -530,
+    "label": "古希腊黑绘陶画",
+    "action": "顺着画家的手腕往下看，调色板也转了个角度。",
+    "journey": "橄榄叶冠下，他像陶器上的赛跑者一样前倾加速，双肘紧跟着步子摆动。"
+  },
+  {
+    "id": 4,
+    "act": 1,
+    "name": "古罗马镶嵌画",
+    "start": 20,
+    "end": 25,
+    "space": "地面与人物开始出现初步的明暗过渡与体积暗示。",
+    "method": "细密彩色石块沿人物轮廓与地砖走向排布，接缝自镜框向外扩散。",
+    "year": 79,
+    "label": "古罗马镶嵌画",
+    "action": "公主的裙边向外荡开，沿着裙边的镶嵌小块也动了。",
+    "journey": "他低头看脚下的镶嵌石，张开双臂左右找平衡，红披风在背后摆动。"
+  },
+  {
+    "id": 5,
+    "act": 1,
+    "name": "拜占庭金底镶嵌画",
+    "start": 25,
+    "end": 30,
+    "space": "后墙暗部转为神圣金底，反透视凝视强化庄严感。",
+    "method": "拉文纳式金箔马赛克背景、修长正面身形与浓郁宝石色衣袍。",
+    "year": 547,
+    "label": "拜占庭金底镶嵌",
+    "action": "右前方的人把手举到领边，头也轻轻偏了过去。",
+    "journey": "他穿着紫色长衣，步子越走越小，踮起脚，抬手遮住金光。"
+  },
+  {
+    "id": 6,
+    "act": 1,
+    "name": "罗曼式教堂壁画",
+    "start": 30,
+    "end": 35,
+    "space": "人物被厚重轮廓压缩进厚实的建筑壁面秩序。",
+    "method": "粗重黑线、饱满平涂矿物色块与略带拱券感的构图收束。",
+    "year": 1123,
+    "label": "罗曼式教堂壁画",
+    "action": "后排两人一前一后倾身，彼此靠近。",
+    "journey": "走到拱券下，他收拢双手，微微屈膝，沿着拱顶仰起脸。"
+  },
+  {
+    "id": 7,
+    "act": 1,
+    "name": "哥特泥金手抄本",
+    "start": 35,
+    "end": 40,
+    "space": "画面化作精微华丽的羊皮纸插图，细节高度工整。",
+    "method": "群青、朱红与局部泥金反光、纤细线描与克制的哥特装饰边饰。",
+    "year": 1290,
+    "label": "哥特泥金手抄本",
+    "action": "右侍女的手先动，裙角随后被拢起。",
+    "journey": "他用指尖从低处往上描边，身子也跟着拔高，随后快步离开。"
+  },
+  {
+    "id": 8,
+    "act": 2,
+    "name": "盛期文艺复兴",
+    "start": 40,
+    "end": 45,
+    "space": "焦点透视重新撑开画室纵深，人物恢复理性比例与体积。",
+    "method": "柔和渐隐明暗（Sfumato）、均衡空间层次与精细五官衣褶。",
+    "year": 1503,
+    "label": "盛期文艺复兴",
+    "action": "管家先后提起两只脚，扶着门框走上台阶。画家此时也抬起了执笔的手。",
+    "journey": "他穿灯笼裤抬膝跨步，转肩指向画室深处的台阶。"
+  },
+  {
+    "id": 9,
+    "act": 2,
+    "name": "样式主义（埃尔·格列柯）",
+    "start": 45,
+    "end": 50,
+    "space": "空间透视出现不安的拉伸，光线冷峻神秘，直通西班牙巴洛克前夜。",
+    "method": "略微修长的人物比例、冷灰与幽蓝异色、戏剧性升腾笔触。",
+    "year": 1586,
+    "label": "样式主义",
+    "action": "管家站定，后排的两个人一先一后侧过身。",
+    "journey": "他伸起一只手，颈项和手臂随画中人的身形一起向上延伸。"
+  },
+  {
+    "id": 10,
+    "act": 2,
+    "name": "巴洛克明暗法（伦勃朗）",
+    "start": 50,
+    "end": 55,
+    "space": "强烈侧光从深暖暗部中劈出画家面部、手部与公主裙面。",
+    "method": "浓郁焦茶暗调、受控聚光与厚重油彩肌理，与《宫娥》形成北方镜像。",
+    "year": 1642,
+    "label": "巴洛克明暗法",
+    "action": "画家先转动调色板，再抬肘、转腕，把笔尖送向画布。",
+    "journey": "他放慢脚步，一手抵着下巴，探身追看画家落笔。"
+  },
+  {
+    "id": 11,
+    "act": 2,
+    "name": "荷兰室内光学（维米尔）",
+    "start": 55,
+    "end": 60,
+    "space": "右侧窗光转为清冽均匀的自然光，画室沉入静谧透明的空气感。",
+    "method": "群青、柠檬黄与冷白调、珍珠般的点状高光，精准呈现室内光学。",
+    "year": 1660,
+    "label": "荷兰室内光学",
+    "action": "侍女屈肘把托盘往前递，公主伸手接起小红杯，片刻后再放回盘中。",
+    "journey": "他朝侍女托起的红杯伸出双手，低头接住那一小片窗光。"
+  },
+  {
+    "id": 12,
+    "act": 2,
+    "name": "洛可可",
+    "start": 60,
+    "end": 65,
+    "space": "庄严宫廷气氛转为轻盈华丽，布料与光影变得柔美飘逸。",
+    "method": "粉蓝、象牙白与玫瑰粉彩、丝绸柔光与轻快弧线笔触。",
+    "year": 1767,
+    "label": "洛可可",
+    "action": "侍女慢慢收回托盘，袖子也随手臂往回移。",
+    "journey": "他身穿薄荷绿礼服，侧身扬起手腕，像跳一小节舞那样垫步轻跃。"
+  },
+  {
+    "id": 13,
+    "act": 2,
+    "name": "新古典主义",
+    "start": 65,
+    "end": 70,
+    "space": "画面回归冷静克制，人物如大理石雕塑般清晰稳定。",
+    "method": "严谨水平垂直构图、光滑无痕笔触、冷峻均匀照明与利落轮廓。",
+    "year": 1784,
+    "label": "新古典主义",
+    "action": "猎犬身旁的孩子向外伸手，站稳后才把手收回来。",
+    "journey": "他步幅均匀，一手按胸，一手放在身后，向画中人欠身致意。"
+  },
+  {
+    "id": 14,
+    "act": 2,
+    "name": "浪漫主义",
+    "start": 70,
+    "end": 75,
+    "space": "静谧的画室被情绪化的逆光与动荡大气打破。",
+    "method": "奔放油画笔触、剧烈明暗对比与翻涌的空气光晕，房间边缘松动。",
+    "year": 1818,
+    "label": "浪漫主义",
+    "action": "右侍女的手带起裙边，衣料比手臂晚一点落下。",
+    "journey": "他俯身压低帽檐，仿佛顶着迎面而来的风，迎着逆光跑出去。"
+  },
+  {
+    "id": 15,
+    "act": 3,
+    "name": "19世纪现实主义（马奈/库尔贝）",
+    "start": 75,
+    "end": 80,
+    "space": "抛弃学院派光滑过渡，正面平光与厚实暗调直接致敬委拉斯开兹。",
+    "method": "果断平涂大色块、深黑与暖灰的强烈对比、坦率可见的宽笔触。",
+    "year": 1866,
+    "label": "现实主义",
+    "action": "画家调整托着调色板的手，另一只手里的笔只动了一点。",
+    "journey": "他垂手贴近衣袋，放宽步子走过画家身边，回头打量了一眼。"
+  },
+  {
+    "id": 16,
+    "act": 3,
+    "name": "印象派",
+    "start": 80,
+    "end": 85,
+    "space": "固体轮廓在碎裂窗光中开始溶解，阴影染上冷暖补色。",
+    "method": "短促并置的冷暖笔触与跳动光斑；衣料、墙面与人物仍清晰可辨。",
+    "year": 1874,
+    "label": "印象派",
+    "action": "右侍女弯腰低头，手臂向外展开，裙摆随重心侧移。",
+    "journey": "他朝行礼的侍女弯膝俯身，一只手轻轻向外扫开，起身时露出笑容。"
+  },
+  {
+    "id": 17,
+    "act": 3,
+    "name": "新印象派点彩（修拉）",
+    "start": 85,
+    "end": 90,
+    "space": "整个画室被分解为科学化的光学色点矩阵，时间仿佛静止。",
+    "method": "细密均匀的纯色点阵；点位稳定不闪烁，靠光学混色维持形体。",
+    "year": 1884,
+    "label": "新印象派点彩",
+    "action": "前排的手从领口放低，色点连成的袖边也随之下移。",
+    "journey": "他一边用手指数着色点，一边连跳两下，第二下跳得更高。"
+  },
+  {
+    "id": 18,
+    "act": 3,
+    "name": "后印象派（梵高）",
+    "start": 90,
+    "end": 95,
+    "space": "主观笔触的能量压倒客观写实，衣褶与墙面随笔势流动。",
+    "method": "顺应形体结构的厚涂旋涡笔触、强烈黄蓝互补色与明显颜料厚度。",
+    "year": 1889,
+    "label": "后印象派",
+    "action": "公主的手带动裙褶，接着一抹黄色沿下摆向右移。",
+    "journey": "他用手在空中绕出一圈，脑袋也跟着黄蓝色的旋涡轻轻转动。"
+  },
+  {
+    "id": 19,
+    "act": 3,
+    "name": "表现主义（蒙克）",
+    "start": 95,
+    "end": 100,
+    "space": "画中人的凝视带上强烈的心理张力，镜面光线微显躁动。",
+    "method": "绵长波动的曲线、酸涩对比色带与情绪化轮廓，人物锚点保持稳定。",
+    "year": 1893,
+    "label": "表现主义",
+    "action": "猎犬身旁的孩子向后让了让，衣角跟着他的重心移动。",
+    "journey": "他把手收到胸口，身子随色带向后仰了仰，回头又赶了几步。"
+  },
+  {
+    "id": 20,
+    "act": 3,
+    "name": "新艺术运动（穆夏）",
+    "start": 100,
+    "end": 105,
+    "space": "镜框与裙摆化为流动的有机装饰线，纵深再度向平面收拢。",
+    "method": "优雅流畅的轮廓线、柔和装饰色面与石版画质感，避免杂乱贴花。",
+    "year": 1896,
+    "label": "新艺术运动",
+    "action": "侍女向红杯俯身，头发和袖口的弧线靠得更近了。",
+    "journey": "花环下，他踮起脚，两臂一高一低交替展开，像裙边伸出的藤蔓。"
+  },
+  {
+    "id": 21,
+    "act": 3,
+    "name": "维也纳分离派（克里姆特）",
+    "start": 105,
+    "end": 110,
+    "space": "华丽的装饰平面与写实人物面部形成尖锐的现代材质对撞。",
+    "method": "金箔镶嵌色块、几何衣袍纹样与精致写实面孔的对比，镜框泛金。",
+    "year": 1903,
+    "label": "维也纳分离派",
+    "action": "侍女放低袖口，金色花纹随衣料移动。",
+    "journey": "他低头看金色方格衣袖，又把手抬到眼前，斜着头看它闪光。"
+  },
+  {
+    "id": 22,
+    "act": 4,
+    "name": "野兽派（马蒂斯）",
+    "start": 110,
+    "end": 115,
+    "space": "色彩彻底脱离自然光照逻辑，画室爆发出狂野纯色。",
+    "method": "高饱和大色块、粗放轮廓线与直觉式色彩重构，保留人物辨识度。",
+    "year": 1905,
+    "label": "野兽派",
+    "action": "公主的裙摆向左转，大片颜色跟着换了方向。",
+    "journey": "青绿帽子一晃，他跑起来，双臂向上打开，屈膝腾空一大步。"
+  },
+  {
+    "id": 23,
+    "act": 4,
+    "name": "立体主义（毕加索）",
+    "start": 115,
+    "end": 120,
+    "space": "核心历史节点：画室、大画布与镜面被多视角切面彻底拆解重组。",
+    "method": "灰褐与冷蓝几何切面、正侧面叠加；直接呼应毕加索 1957 年重画系列。",
+    "year": 1912,
+    "label": "立体主义",
+    "action": "右前方的人抬手至胸口，脸却向另一侧微倾。",
+    "journey": "他放宽两脚之间的距离，侧身换步，交替抬起两只手，视线从背面转向侧面。"
+  },
+  {
+    "id": 24,
+    "act": 4,
+    "name": "俄国构成主义",
+    "start": 120,
+    "end": 125,
+    "space": "画架、门框与手臂被提炼为充满动势的工业几何构成。",
+    "method": "红黑米白硬朗色块、斜线分割与版画印刷质感；不添加额外宣传文字。",
+    "year": 1919,
+    "label": "俄国构成主义",
+    "action": "画家转动调色板，腕部一转，画笔的斜线与画架相接。",
+    "journey": "他抬膝踏步，用手划出一条从左下升向右上的斜线。"
+  },
+  {
+    "id": 25,
+    "act": 4,
+    "name": "包豪斯现代主义",
+    "start": 125,
+    "end": 130,
+    "space": "混乱的现代空间被重新规训为冷静、理性的功能几何网格。",
+    "method": "红黄蓝三原色与黑白灰、纯净几何形体，人物与物件高度凝练可辨。",
+    "year": 1923,
+    "label": "包豪斯现代主义",
+    "action": "递杯的侍女略向前倾，猎犬的头也跟着抬起。",
+    "journey": "他抬起小腿，手肘先折成直角，再把手臂平平抬高一格。"
+  },
+  {
+    "id": 26,
+    "act": 4,
+    "name": "超现实主义（达利）",
+    "start": 130,
+    "end": 135,
+    "space": "画室陷入荒诞清晰的潜意识梦境，后墙镜框局部出现软化迹象。",
+    "method": "极度锐利的异化光影、局部融化变形的边缘与深邃超现实氛围。",
+    "year": 1931,
+    "label": "超现实主义",
+    "action": "后排两人向两边让开，中间露出一道空隙。",
+    "journey": "他抬头看镜框，换成细碎的小步，转过侧脸，指尖像融化的边缘那样垂下。"
+  },
+  {
+    "id": 27,
+    "act": 4,
+    "name": "美国现实主义（霍珀）",
+    "start": 135,
+    "end": 140,
+    "space": "一道冷峻的硬边斜光切过画室与后门，宫廷群像透出强烈的现代孤独。",
+    "method": "硬朗光影切割、大面积安静墙面与克制色域，强化空间停顿感。",
+    "year": 1942,
+    "label": "美国现实主义",
+    "action": "右侧孩子先抬起小腿，再转动脚踝。脚尖离开时，猎犬耳朵一动，抬起头来。",
+    "journey": "他背着蓝书包，走近猎犬时放慢脚步，弯腰屈膝，指尖朝向它的前爪。"
+  },
+  {
+    "id": 28,
+    "act": 4,
+    "name": "晚期马蒂斯剪纸",
+    "start": 140,
+    "end": 145,
+    "space": "持续三百年的三维油画幻觉彻底瓦解，画室回归轻盈的二维纯色纸面。",
+    "method": "利落剪裁边缘、纯色纸片叠压与细微纸面投影，人景统一进入纸媒。",
+    "year": 1947,
+    "label": "马蒂斯剪纸",
+    "action": "猎犬身旁的孩子伸出手，身后的红纸衣角跟着摆动。",
+    "journey": "他左右展开双臂，像剪刀开合，随着两次轻跃换了方向。"
+  },
+  {
+    "id": 29,
+    "act": 5,
+    "name": "抽象表现主义",
+    "start": 145,
+    "end": 150,
+    "space": "狂放的行动笔触席卷画布，人物在颜料泼洒与刮擦的边缘若隐若现。",
+    "method": "德·库宁式激昂大笔触与泼溅肌理，严格保留人物核心位置与眼神锚点。",
+    "year": 1950,
+    "label": "抽象表现主义",
+    "action": "从泼洒的颜料里找画家抬笔的手。",
+    "journey": "他转动肩膀，跨步向前，像握着一把大刷子从高处一挥到底。"
+  },
+  {
+    "id": 30,
+    "act": 5,
+    "name": "波普艺术",
+    "start": 150,
+    "end": 155,
+    "space": "古典杰作脱离宫廷墙壁，进入丝网印刷与大众消费图像系统。",
+    "method": "本戴网点、高饱和撞色、粗黑轮廓与轻微丝网套色错位。",
+    "year": 1962,
+    "label": "波普艺术",
+    "action": "左侍女低头看向托盘，网点连成的脸也随之倾斜。",
+    "journey": "他转脸面向我们，一手靠近腰间，另一只手上下挥了两下。"
+  },
+  {
+    "id": 31,
+    "act": 5,
+    "name": "照相写实主义",
+    "start": 155,
+    "end": 160,
+    "space": "相机镜头接管画笔，丝绸、皮肤与镜面呈现出冰冷锐利的胶片反光。",
+    "method": "极高清晰度、镜头景深与冷峻真实的反射质感，重审 17 世纪光学。",
+    "year": 1970,
+    "label": "照相写实主义",
+    "action": "公主向侍女偏头，伸出右臂。上身先移开，裙摆随后跟上。",
+    "journey": "他微微蹲低，双手一高一低在眼前比出取景的姿势，慢慢抬高视线。"
+  },
+  {
+    "id": 32,
+    "act": 5,
+    "name": "纽约街头涂鸦（哈林/巴斯奎特）",
+    "start": 160,
+    "end": 165,
+    "space": "皇室画室被搬上当代街头墙面，凝视化作生猛的都市符号。",
+    "method": "粗黑动感线条、涂鸦式色块与喷绘质感，保留各人物身份与服装关系。",
+    "year": 1982,
+    "label": "纽约街头涂鸦",
+    "action": "右前方的人微微侧头，接着抬起手来。",
+    "journey": "他边跑边扭转上身，用指尖沿着墙上的粗线划出一道波浪。"
+  },
+  {
+    "id": 33,
+    "act": 5,
+    "name": "早期数字像素（8-bit）",
+    "start": 165,
+    "end": 170,
+    "space": "连续的颜料世界被彻底量化为离散的像素网格与受限色板。",
+    "method": "明确像素颗粒与可控低色深色板，构图与视线方向依然精准对应。",
+    "year": 1985,
+    "label": "早期数字像素",
+    "action": "公主的手腕一动，袖边也跟着挪了几格。",
+    "journey": "他先短跳一次，再举起手臂向上跳过更高的一格，落地时膝盖一弯。"
+  },
+  {
+    "id": 34,
+    "act": 5,
+    "name": "早期计算机光追 CGI",
+    "start": 170,
+    "end": 175,
+    "space": "算法以数学方程重演 17 世纪光学，镜面与裙料泛出冰冷的机器反射。",
+    "method": "早期三维渲染的几何体积、光滑塑料感材质与清晰镜面反射。",
+    "year": 1993,
+    "label": "早期光追CGI",
+    "action": "画家稍低下头，手里的笔和调色板跟着转动。",
+    "journey": "他把手按在蓝耳机上，边走边点头，另一只手在胸前轻轻打拍子。"
+  },
+  {
+    "id": 35,
+    "act": 5,
+    "name": "当代扁平矢量（2026）",
+    "start": 175,
+    "end": 180,
+    "space": "175–178 秒，深度、油彩与阴影彻底退去；178–180 秒画面静止收束。",
+    "method": "极简几何色块、无笔触扁平界面与镜面微光；画中人直视画外的目光坐标完整保留。",
+    "year": 2026,
+    "label": "当代扁平矢量",
+    "action": "最后两秒，画室静了下来，画中人仍望向画外。",
+    "journey": "他握着书包肩带，朝画面右边小跑。站定前，他回过头，朝画外的我们笑了笑。"
+  }
+];
+
+;(()=>{
+'use strict';
+const $=s=>document.getElementById(s),v=$('film'),main=$('theater'),seek=$('seek'),sheet=$('sheets'),volume=$('volume');
+const root='';
+const shots=window.shots, names=['序幕','第一幕','第二幕','第三幕','第四幕','第五幕'];
+if(!shots||shots.length!==36)return;
+// The prologue and Act I share the opening section of one continuous score.
+const music=[
+ ['起音','钢琴左手先起音。右手隔一拍加入，A、C、D 三个音依次升高，轻轻落回 G。记住这四个音。'],
+ ['门口','走过门口，钢琴把旋律交给长笛。皮鼓在洞穴里回应，等到金箔亮起，低处的弦音已经拉长了。'],
+ ['脚步','男孩的脚步踏进四拍。拨弦键琴的短音和小提琴轮流领舞，听听大提琴如何一高一低地应和。'],
+ ['仰望','男孩抬头仰望，长笛在弦乐上方唱出一段长句。竖琴从低处一层层弹上来，弓弦还在延续。'],
+ ['转角','一过转角，单簧管和钢琴就摇摆起来。听听长短相间的音符。走到霍珀的斜光下，打击声忽然停了。'],
+ ['回望','电钢琴和合成低音加入，铃音渐渐浮出来。最后十秒，开头的钢琴回来了，男孩停步回望。']
+].map(([short,note])=>({short,note,title:'《小小的视线》 · '+short}));
+const two=n=>String(n).padStart(2,'0'),time=s=>two(Math.floor(s/60))+':'+two(Math.floor(s%60)),index=()=>Math.min(35,Math.floor((v.currentTime+0.00001)/5));
+let prev=-1,idle,dragging=false,resumeSheet=false;
+const icon=(key,s,txt)=>{const b=$(key);b.querySelector('use').setAttribute('href','#'+s);b.setAttribute('aria-label',txt);b.title=txt};
+function show(){
+ main.classList.remove('quiet');clearTimeout(idle);
+ if(!v.paused&&!sheet.open)idle=setTimeout(()=>main.classList.add('quiet'),2300)
+}
+function frame(){
+ let i=index(),s=shots[i];
+ if(i!==prev){
+  $('number').textContent=two(i);$('captionText').textContent=innerWidth<520?(i?s.name.split('（')[0]:'《宫娥》原作'):(i?s.name:s.label);
+  $('caption').title=names[s.act]+' · '+s.name+'　查看分镜';
+  $('composer').textContent=names[s.act]+' · '+music[s.act].short;
+  $('listening').title=music[s.act].title+'　查看配乐与分镜';
+  prev=i
+ }
+ $('now').textContent=time(v.currentTime+.00001);
+ if(!dragging)seek.value=v.currentTime;
+ seek.style.setProperty('--pos',v.currentTime/1.8+'%');
+ seek.setAttribute('aria-valuetext',time(v.currentTime)+' '+s.name);
+}
+function status(){
+ if(v.ended)icon('toggle','again','重播');
+ else if(v.paused)icon('toggle','start','播放');
+ else icon('toggle','pause','暂停');
+ frame();show()
+}
+const hd='meninas.mp4',lite='https://s-ab5bzkka.html2.link/meninas.mp4';
+let high=true,pending=null,turn=0,timeout,toast,trying=false;
+const quality=$('quality');
+function tell(message,ms=3200){
+ const n=$('notice');n.textContent=message;n.hidden=false;
+ clearTimeout(toast);toast=setTimeout(()=>n.hidden=true,ms);
+}
+function watch(){
+ clearTimeout(timeout);
+ if(!high||!trying||sheet.open||document.hidden)return;
+ const mark=v.currentTime;
+ timeout=setTimeout(()=>{
+    if(high&&trying&&!sheet.open&&!document.hidden&&v.currentTime<=mark+.08&&v.readyState<3)change(false,true);
+ },11000);
+}
+function positionVideo(target){
+ if(v.readyState<1){pending=target;return}
+ pending=null;v.currentTime=target;
+}
+v.addEventListener('loadedmetadata',()=>{if(pending!==null)positionVideo(pending)});
+v.addEventListener('playing',()=>{trying=true;clearTimeout(timeout);$('begin').hidden=true;$('error').hidden=true});
+v.addEventListener('pause',()=>{if(!v.error&&v.paused){trying=false;clearTimeout(timeout)}});
+v.addEventListener('waiting',watch);
+document.addEventListener('visibilitychange',watch);
+async function start(){
+ const generation=turn;
+ trying=true;watch();
+ try{await v.play()}
+ catch(e){
+    if(generation!==turn||e.name==='AbortError')return;
+    if(v.error){recover();return}
+    trying=false;$('begin').hidden=false;v.onerror=recover;if(v.error)recover();main.classList.remove('quiet')
+ }
+}
+function toggle(){
+ if(!v.paused){v.pause();return}
+ if(v.ended||v.currentTime>=180)positionVideo(0);
+ start()
+}
+function change(wantHD,automatic=false){
+ const resume=(trying||!v.paused)&&!v.ended;
+ const time=pending??(v.ended?0:v.currentTime);
+ turn++;clearTimeout(timeout);high=wantHD;
+ quality.firstElementChild.textContent=high?'高清':'流畅';
+ quality.title=high?'切换至流畅版':'切换至高清版';
+ quality.setAttribute('aria-label','当前为'+(high?'高清':'流畅')+'，'+quality.title);
+ $('error').hidden=true;
+ pending=time;v.src=high?hd:lite;v.load();
+ tell(automatic?'高清加载较慢，已切换至流畅版':high?'高清 · 1080p / 30 fps':'流畅 · 1080p / 24 fps');
+ if(resume)start();else $('begin').hidden=false;v.onerror=recover;if(v.error)recover();
+ show()
+}
+function recover(){
+ if(!v.error)return;
+ if(high){change(false,true);return}
+ trying=false;clearTimeout(timeout);
+ $('notice').hidden=true;$('error').hidden=false;
+ $('begin').hidden=true;show()
+}
+quality.onclick=()=>change(!high);
+function go(i,play){i=Math.min(35,Math.max(0,i));positionVideo(shots[i].start);frame();show();if(play)start()}
+function sound(){
+ let silent=v.muted||v.volume===0;
+ volume.value=silent?0:v.volume;volume.style.setProperty('--pos',volume.value*100+'%');
+ icon('mute',silent?'off':'on',silent?'打开声音':'静音')
+}
+function mute(){if(!v.volume)v.volume=.8;v.muted=!v.muted;sound()}
+function renderAct(a){
+ $('list').replaceChildren();
+ const group=shots.filter(t=>t.act===a),{title,note}=music[a];
+ $('cueTime').textContent=time(group[0].start)+' – '+time(group[group.length-1].end);
+ $('movement').textContent=title;
+ $('inspiration').textContent=note;
+ $('playAct').onclick=()=>{resumeSheet=false;sheet.close();go(group[0].id,true)};
+
+ for(let i=0;i<6;i++)$('acts').children[i].setAttribute('aria-pressed',i===a);
+ for(const s of group){
+  const button=document.createElement('button');button.className='scene';
+  if(s.id===index())button.setAttribute('aria-current','true');
+  const year=s.year<0?'公元前 '+(-s.year).toLocaleString('en-US')+' 年':s.year+' 年';
+  button.setAttribute('aria-label','播放第'+two(s.id)+'段，'+s.name+'，'+time(s.start)+' 至 '+time(s.end));
+  button.innerHTML='<span class="stamp"><span class="id">'+two(s.id)+'</span><span class="time">'+time(s.start)+'</span><span class="end">'+time(s.end)+'</span></span>'+
+    '<img alt="" loading="lazy" decoding="async" src="'+root+'thumbs/'+two(s.id)+'.jpg" srcset="'+root+'thumbs/'+two(s.id)+'.jpg 1x, '+root+'thumbs/'+two(s.id)+'.jpg 2x">'+
+    '<span><b>'+s.name+'</b>'+(s.id===0||s.id===35?'':'<em>'+year+'</em>')+'<p>'+s.space+'</p><p class="method">'+s.method+'</p><p class="action">'+s.action+'</p><p class="visit">'+s.journey+'</p></span><svg aria-hidden="true"><use href="#start"/></svg>';
+  const detail=button.querySelector('.action').parentElement;
+  detail.id='scene-note-'+s.id;
+  button.setAttribute('aria-describedby',detail.id);
+  button.onclick=()=>{resumeSheet=false;sheet.close();go(s.id,true)};
+  $('list').append(button)
+ }
+ sheet.scrollTop=0;
+}
+function browse(){
+ resumeSheet=!v.paused;v.pause();renderAct(shots[index()].act);sheet.showModal();
+ const curr=sheet.querySelector('[aria-current]');if(curr&&curr.offsetTop>sheet.clientHeight-95)sheet.scrollTop=curr.offsetTop-92
+}
+async function full(){
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(main.requestFullscreen){try{await main.requestFullscreen()}catch{main.classList.toggle('wide')}}
+ else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();
+ else main.classList.toggle('wide');show()
+}
+for(let a=0;a<6;a++){const b=document.createElement('button');b.textContent=names[a];b.onclick=()=>renderAct(a);$('acts').append(b)}
+for(let s of [5,40,75,110,145,175]){const i=document.createElement('i');i.style.left=s/1.8+'%';$('ticks').append(i)}
+function setLoop(enabled){
+ v.loop=enabled;
+ const b=$('loop');
+ b.setAttribute('aria-pressed',String(enabled));
+ b.title=(enabled?'关闭':'开启')+'循环放映 · L';
+}
+setLoop(new URLSearchParams(location.search).get('exhibit')==='1');
+$('loop').onclick=()=>{setLoop(!v.loop);show()};
+$('toggle').onclick=toggle;v.onclick=toggle;
+$('prev').onclick=()=>go(index()-1);$('after').onclick=()=>go(index()+1);
+$('browse').onclick=$('caption').onclick=()=>browse();
+$('listening').onclick=()=>{browse();sheet.scrollTop=0};$('back').onclick=()=>sheet.close();
+sheet.onclose=()=>{if(resumeSheet)start();resumeSheet=false;show()};
+sheet.onclick=e=>{if(e.target!==sheet)return;const rect=sheet.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)sheet.close()};
+$('full').onclick=full;$('mute').onclick=mute;
+document.addEventListener('fullscreenchange',()=>{icon('full',document.fullscreenElement?'shrink':'spread',document.fullscreenElement?'退出全屏':'全屏');show()});
+volume.oninput=()=>{v.volume=+volume.value;v.muted=!v.volume;sound()};
+seek.oninput=()=>{positionVideo(+seek.value);frame();show()};seek.onpointerdown=()=>{dragging=true};seek.onchange=seek.onpointerup=seek.onlostpointercapture=seek.onpointercancel=()=>{dragging=false;frame()};
+['play','pause','ended','loadedmetadata','seeked'].forEach(ev=>v.addEventListener(ev,status));
+['timeupdate','seeking'].forEach(ev=>v.addEventListener(ev,frame));
+v.onvolumechange=sound;
+main.addEventListener('pointermove',show);main.addEventListener('focusin',show);
+window.addEventListener('keydown',e=>{
+ if(sheet.open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Escape')main.classList.remove('wide');
+ if(e.target.tagName==='INPUT'&&e.key.startsWith('Arrow'))return;
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(index()+(e.key==='ArrowRight'?1:-1))}
+ if(e.key.toLowerCase()==='m')mute();
+ if(e.key.toLowerCase()==='l'&&!e.repeat)$('loop').click();
+ if(e.key.toLowerCase()==='f')full()
+});
+if(v.requestVideoFrameCallback){const tick=()=>{frame();v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback(tick)}
+
+function linkedScene(){
+  const link=location.hash.match(/^#scene=(\d{1,2})$/);
+  if(!link||Number(link[1])>=shots.length)return;
+  const shot=shots[Number(link[1])];
+  positionVideo(shot.start+(shot.id ? .667 : 0));
+  frame();show()
+}
+window.addEventListener('hashchange',linkedScene);
+linkedScene();
+$('chapters').onclick=browse;
+$('begin').hidden=false;v.onerror=recover;if(v.error)recover();
+$('begin').onclick=start;
+v.addEventListener('play',()=>{$('begin').hidden=true});
+
+v.volume=.8;v.controls=false;$('controls').hidden=false;status();sound()
+})();
+</script>
+</body>
+</html>
